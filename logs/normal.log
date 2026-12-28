@@ -1,0 +1,33 @@
+2026-12-28 20:23:53 INFO  ru.habr.hibernate.example.Main - Запуск приложения
+2026-12-28 20:23:53 INFO  org.hibernate.orm.core - HHH000001: Hibernate ORM core version 7.4.15.Final
+2026-12-28 20:23:54 WARN  o.hibernate.orm.connections.pooling - HHH10001002: Using built-in connection pool (not intended for production use)
+2026-12-28 20:23:54 WARN  org.hibernate.orm.deprecation - HHH90000025: H2Dialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-12-28 20:23:54 INFO  o.hibernate.orm.connections.pooling - HHH10001005: Database info:
+	Database JDBC URL [jdbc:h2:mem:habrdb;DB_CLOSE_DELAY=-1]
+	Database driver: H2 JDBC Driver
+	Database dialect: H2Dialect
+	Database version: 2.5.252
+	Default catalog/schema: HABRDB/PUBLIC
+	Autocommit mode: false
+	Isolation level: READ_COMMITTED
+	JDBC fetch size: 100
+	Pool: DriverManagerConnectionProvider
+	Minimum pool size: 1
+	Maximum pool size: 20
+2026-12-28 20:23:54 INFO  ru.habr.hibernate.example.Main - Успех! Связь с БД установлена. Ответ: 1
+2026-12-28 20:52:03 INFO  ru.habr.hibernate.example.Main - Запуск приложения
+2026-12-28 20:52:03 INFO  org.hibernate.orm.core - HHH000001: Hibernate ORM core version 7.4.15.Final
+2026-12-28 20:52:04 WARN  o.hibernate.orm.connections.pooling - HHH10001002: Using built-in connection pool (not intended for production use)
+2026-12-28 20:52:04 INFO  o.hibernate.orm.connections.pooling - HHH10001005: Database info:
+	Database JDBC URL [jdbc:h2:mem:habrdb;DB_CLOSE_DELAY=-1]
+	Database driver: H2 JDBC Driver
+	Database dialect: H2Dialect
+	Database version: 2.5.252
+	Default catalog/schema: HABRDB/PUBLIC
+	Autocommit mode: false
+	Isolation level: READ_COMMITTED
+	JDBC fetch size: 100
+	Pool: DriverManagerConnectionProvider
+	Minimum pool size: 1
+	Maximum pool size: 20
+2026-12-28 20:52:05 INFO  ru.habr.hibernate.example.Main - Успех! Связь с БД установлена. Ответ: 1
