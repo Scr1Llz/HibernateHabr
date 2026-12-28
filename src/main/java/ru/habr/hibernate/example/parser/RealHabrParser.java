@@ -53,6 +53,8 @@ public class RealHabrParser implements HabrParser {
         try {
             log.info("Начало парсинга Habr: {}", ARTICLES_URL);
 
+	    authorCache.clear();
+
             Document document = fetchDocument(ARTICLES_URL);
             List<ArticleData> articleData = parseArticleCards(document);
 

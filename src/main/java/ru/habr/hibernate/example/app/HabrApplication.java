@@ -7,7 +7,6 @@ import org.hibernate.cfg.Configuration;
 import ru.habr.hibernate.example.dto.ParsedPublicationDto;
 import ru.habr.hibernate.example.mapper.PublicationMapper;
 import ru.habr.hibernate.example.parser.HabrParser;
-import ru.habr.hibernate.example.parser.MockHabrParser;
 import ru.habr.hibernate.example.repository.AuthorRepository;
 import ru.habr.hibernate.example.repository.CategoryRepository;
 import ru.habr.hibernate.example.repository.PublicationRepository;
@@ -21,9 +20,25 @@ import java.util.concurrent.TimeUnit;
 @Slf4j
 public class HabrApplication {
 
+    private final HabrParser habrParser;
+    private final long intervalSeconds;
+
     private SessionFactory sessionFactory;
     private Server webServer;
     private HabrScheduler scheduler;
+
+    public HabrApplication(HabrParser habrParser, long intervalSeconds) {
+        if (habrParser == null) {
+            throw new IllegalArgumentException("Парсер не может быть null");
+        }
+
+        if (intervalSeconds <= 0) {
+            throw new IllegalArgumentException("Интервал должен быть больше нуля");
+        }
+
+        this.habrParser = habrParser;
+        this.intervalSeconds = intervalSeconds;
+    }
 
     public void start() {
         try {
@@ -53,9 +68,8 @@ public class HabrApplication {
                     publicationMapper
             );
 
-            HabrParser habrParser = new MockHabrParser();
-
-            log.info("Источник данных: MockHabrParser");
+            log.info("Источник данных: {}",
+                    habrParser.getClass().getSimpleName());
 
             Runnable syncTask = () -> {
                 List<ParsedPublicationDto> parsedArticles =
@@ -75,7 +89,7 @@ public class HabrApplication {
 
             scheduler = new HabrScheduler(
                     syncTask,
-                    10,
+                    intervalSeconds,
                     TimeUnit.SECONDS
             );
 
@@ -84,7 +98,9 @@ public class HabrApplication {
         } catch (Exception e) {
             log.error("Ошибка при запуске приложения", e);
             stop();
-            throw new IllegalStateException("Не удалось запустить приложение", e);
+            throw new IllegalStateException(
+                    "Не удалось запустить приложение", e
+            );
         }
     }
 
