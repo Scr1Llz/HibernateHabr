@@ -38,7 +38,7 @@ HibernateHabr/
 │   │   │   ├── service/
 │   │   │   ├── parser/
 │   │   │   ├── scheduler/
-│   │   │   ├── HabrApplication.java
+│   │   │   ├── app/\n│   │   │   │   └── HabrApplication.java
 │   │   │   └── Main.java
 │   │   └── resources/
 │   └── test/
